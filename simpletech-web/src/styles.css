@@ -354,3 +354,15 @@ input {
 
 .msg-auth { color: #fff; font-weight: 600; text-align: center; margin: 0 0 14px; line-height: 1.4; }
 .msg-erro { color: #ffd2cc; }
+
+input:disabled { opacity: 0.7; cursor: not-allowed; }
+.cartao .nota { margin: 6px 0 0; }
+
+/* ===== Sugestões de e-mail (login, cadastro e recuperação) ===== */
+.sugestoes-email { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 16px; }
+.sugestao-email {
+  padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer;
+  color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+.sugestao-email:hover { background: rgba(232, 176, 106, 0.3); border-color: #e8b06a; }

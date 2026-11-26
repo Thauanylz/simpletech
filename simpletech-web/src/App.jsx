@@ -3,6 +3,7 @@ import { useAuth } from "./auth.jsx";
 import { Icone } from "./Icones.jsx";
 import Login from "./pages/Login.jsx";
 import Registro from "./pages/Registro.jsx";
+import Conta from "./pages/Conta.jsx";
 import Home from "./pages/Home.jsx";
 import Conteudo from "./pages/Conteudo.jsx";
 import Favoritos from "./pages/Favoritos.jsx";
@@ -46,6 +47,9 @@ export default function App() {
           <NavLink to="/assistente" className="nav-link">
             <Icone nome="assistente" /> Assistente
           </NavLink>
+          <NavLink to="/conta" className="nav-link">
+            <Icone nome="seguranca" /> Minha conta
+          </NavLink>
           <button className="nav-link" onClick={logout}>
             <Icone nome="sair" /> Sair
           </button>
@@ -58,6 +62,7 @@ export default function App() {
           <Route path="/conteudo/:id" element={<Conteudo />} />
           <Route path="/favoritos" element={<Favoritos />} />
           <Route path="/assistente" element={<Assistente />} />
+          <Route path="/conta" element={<Conta />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

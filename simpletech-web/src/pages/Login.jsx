@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import TelaAuth, { Campo } from "../TelaAuth.jsx";
+import SugestoesEmail from "../SugestoesEmail.jsx";
 
 export default function Login() {
   const { login } = useAuth();
@@ -30,6 +31,7 @@ export default function Login() {
       <form onSubmit={enviar}>
         <Campo id="email" icone="email" rotulo="E-mail" type="email" required
           value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+        <SugestoesEmail valor={email} onEscolher={setEmail} />
         <Campo id="senha" icone="senha" rotulo="Senha" type="password" required
           value={senha} onChange={(e) => setSenha(e.target.value)} autoComplete="current-password" />
 

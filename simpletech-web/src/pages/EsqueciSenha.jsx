@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import TelaAuth, { Campo } from "../TelaAuth.jsx";
+import SugestoesEmail from "../SugestoesEmail.jsx";
 
 export default function EsqueciSenha() {
   const [email, setEmail] = useState("");
@@ -49,6 +50,7 @@ export default function EsqueciSenha() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
+          <SugestoesEmail valor={email} onEscolher={setEmail} />
           {erro && <p role="alert" className="msg-auth msg-erro">{erro}</p>}
           <button className="btn-pilula" disabled={enviando || !email.trim()}>
             {enviando ? "Enviando..." : "Enviar link"}

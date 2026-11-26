@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import TelaAuth, { Campo } from "../TelaAuth.jsx";
+import SugestoesEmail from "../SugestoesEmail.jsx";
 
 export default function Registro() {
   const { registrar } = useAuth();
@@ -37,6 +38,7 @@ export default function Registro() {
           value={f.nome} onChange={mudar("nome")} autoComplete="name" />
         <Campo id="email" icone="email" rotulo="E-mail" type="email" required
           value={f.email} onChange={mudar("email")} autoComplete="email" />
+        <SugestoesEmail valor={f.email} onEscolher={(email) => setF({ ...f, email })} />
         <Campo id="idade" icone="idade" rotulo="Idade" type="number" min="1" max="120" required
           value={f.idade} onChange={mudar("idade")} />
         <Campo id="senha" icone="senha" rotulo="Senha (mínimo 8 caracteres)" type="password"
