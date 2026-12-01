@@ -1,10 +1,10 @@
 package com.simpletech.api.service;
 
 import com.simpletech.api.model.TokenRecuperacao;
+import com.simpletech.api.model.Usuario;
 import com.simpletech.api.repository.TokenRecuperacaoRepository;
 import com.simpletech.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,20 +27,17 @@ public class RecuperacaoSenhaService {
     private final UsuarioRepository usuarios;
     private final TokenRecuperacaoRepository tokens;
     private final PasswordEncoder encoder;
-    private final JdbcTemplate jdbc;
     private final EnviadorEmail enviador;
     private final String urlFront;
 
     public RecuperacaoSenhaService(UsuarioRepository usuarios,
                                    TokenRecuperacaoRepository tokens,
                                    PasswordEncoder encoder,
-                                   JdbcTemplate jdbc,
                                    EnviadorEmail enviador,
                                    @Value("${app.url-front:http://localhost:5173}") String urlFront) {
         this.usuarios = usuarios;
         this.tokens = tokens;
         this.encoder = encoder;
-        this.jdbc = jdbc;
         this.enviador = enviador;
         this.urlFront = urlFront;
     }
@@ -74,9 +71,11 @@ public class RecuperacaoSenhaService {
             throw new IllegalArgumentException("Token invalido ou expirado");
         }
 
-        jdbc.update("update usuarios set senha_hash = ? where id = ?",
-                encoder.encode(novaSenha), t.getUsuario().getId());
+        Usuario usuario = t.getUsuario();
+        usuario.setSenhaHash(encoder.encode(novaSenha));
+        usuarios.save(usuario);
         t.setUsado(true);
+        tokens.save(t);
     }
 
     private static String hash(String token) {
